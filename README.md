@@ -7,11 +7,11 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Student (to be completed individually)
 
-* First Last, x500@umn.edu
+* Thomas Kehler, kehle019@umn.edu
 
 ## Link to Site
 
-<https://TODO.com/>
+(https://homeworktwo-kappa.vercel.app/)
 
 ## Challenge Task
 
