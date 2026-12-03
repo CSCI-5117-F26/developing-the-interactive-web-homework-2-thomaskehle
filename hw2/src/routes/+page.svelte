@@ -1,6 +1,8 @@
 <script>
-	import PopGoes from "../PopGoes.svelte";
 
 </script>
 
-<PopGoes></PopGoes>
+<div>
+	<p>Welcome to my Todo-List Page!</p>
+	<a href="login">Please Log In Here</a>
+</div>

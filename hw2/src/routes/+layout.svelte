@@ -15,7 +15,7 @@
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
-<main><PopGoes /> {@render children()}</main>
+<main> {@render children()}</main>
 
 <style>
 	main {
