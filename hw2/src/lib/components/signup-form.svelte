@@ -37,7 +37,7 @@
 					<Field.Field>
 						<Button type="submit">Create Account</Button>
 						<Field.Description class="px-6 text-center">
-							Already have an account? <a href="login">Sign in</a>
+							Already have an account? <Button>Sign in</Button>
 						</Field.Description>
 					</Field.Field>
 				</Field.Group>
