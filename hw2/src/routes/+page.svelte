@@ -6,9 +6,64 @@
 	import { FieldGroup, FieldLabel, FieldDescription } from "#lib/components/ui/field/index.js";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import type { ComponentProps } from "svelte";
+
+	import { authClient } from "#lib/auth.client.ts";
+
+	import { goto } from "$app/navigation";
+	import { resolve } from "$app/paths";
+	import { toast } from "svelte-sonner";
+
+	const session = authClient.useSession();
+
+	if ($session.data) {
+
+		goto(resolve("/todos"));
+	}
+
+
+	let username = $state("")
+	let email = $state("")
+    let password1 = $state("")
+    let password2 = $state("")
+
+	const handleSignIn = async () => {
+		await authClient.signIn.email(
+			{
+				email: email,
+				password: password1,
+				callbackURL: "/",
+			},
+			{
+				onError(context) {
+					alert(context.error.message);
+				},
+			},
+		);
+	};
+
+	const handleSignUp = async () => {
+
+		await authClient.signUp.email({
+			email: email,
+			password: password1,
+			name: username,
+
+			callbackURL: "/",
+			fetchOptions: {
+				onSuccess() {
+					alert("Your account has been created.");
+					goto("/todos");
+				},
+				onError(context) {
+					alert(context.error.message);
+				},
+			},
+		});
+	};
+
 	let { ...restProps }: ComponentProps<typeof Card.Root> = $props();
 	
-	let bool = $state(0);
+	let bool = $state(1);
 	
 	function change() {
 		if (bool == 0) {
@@ -27,6 +82,9 @@
 
 {#if bool == 0}
 
+<!--
+Create Account
+-->
 <div class="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
 <Card.Root {...restProps} class="mx-auto w-full max-w-sm">
   <Card.Header>
@@ -38,23 +96,27 @@
       <Fields.Group>
         <Fields.Field>
           <Fields.Label for="username">UserName</Fields.Label>
-          <Input id="username" type="text" placeholder="" required />
+          <Input bind:value={username} type="text" placeholder="" required />
+        </Fields.Field>
+		<Fields.Field>
+          <Fields.Label for="email">Email</Fields.Label>
+          <Input bind:value={email} type="text" placeholder="" required />
         </Fields.Field>
         <Fields.Field>
           <Fields.Label for="password">Password</Fields.Label>
-          <Input id="password" type="password" required />
+          <Input bind:value={password1} type="password" required />
           <Fields.Description>Must be at least 8 characters long.</Fields.Description>
         </Fields.Field>
         <Fields.Field>
           <Fields.Label for="confirm-password">Confirm Password</Fields.Label>
-          <Input id="confirm-password" type="password" required />
+          <Input bind:value={password2} type="password" required />
           <Fields.Description>Please confirm your password.</Fields.Description>
         </Fields.Field>
         <Fields.Group>
           <Fields.Field>
-            <Button type="submit">Create Account</Button>
+            <Button type="submit" onclick={handleSignUp}>Create Account</Button>
             <Fields.Description class="px-6 text-center">
-			  <Button onclick={change}>Already have an account? </Button>
+			  <Button>Already have an account? </Button>
             </Fields.Description>
           </Fields.Field>
         </Fields.Group>
@@ -65,6 +127,10 @@
 </div>
 
 {:else}
+
+<!--
+Login
+-->
 <div class="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
 	<Card.Root class="mx-auto w-full max-w-sm">
 		<Card.Header>
@@ -84,7 +150,7 @@
 						<Input id="password" type="password" required />
 					</Field>
 					<Field>
-						<Button type="submit" class="w-full">Login</Button>
+						<Button type="submit" onclick={handleSignIn} class="w-full">Login</Button>
 						<Button onclick={change}> Don't have an account?</Button>
 					</Field>
 				</FieldGroup>
