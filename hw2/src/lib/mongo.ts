@@ -5,4 +5,4 @@ import { attachDatabasePool } from "@vercel/functions";
 export const EJSON = BSON.EJSON;
 export const mongo_client = new MongoClient(MONGO_DB_MONGODB_URI);
 attachDatabasePool(mongo_client);
-export const db = mongo_client.db('sound_db')
+export const db = mongo_client.db('homework2')
