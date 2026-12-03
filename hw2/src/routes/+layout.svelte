@@ -1,6 +1,6 @@
 <script lang="ts">
 	import './layout.css';
-	import PopGoes from "../PopGoes.svelte";
+	import PopGoes from '../PopGoes.svelte';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 	import { setContext } from 'svelte';
@@ -14,15 +14,8 @@
 	setContext('board', board);
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
-
-
-<main>
-	<PopGoes></PopGoes>
-	{@render children()}
-</main>
+<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<main><PopGoes /> {@render children()}</main>
 
 <style>
 	main {
