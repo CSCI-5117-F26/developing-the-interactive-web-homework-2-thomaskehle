@@ -11,7 +11,7 @@ const client = new MongoClient(MONGO_DB_MONGODB_URI);
 attachDatabasePool(client);
 
 export const load: LayoutServerLoad = async ({ params }) => {
-	const database = client.db('sound_db');
+	const database = client.db('homework2');
 	// planned design: a board has fixed sounds, so store them "flat"
 	// each user has one board, so store id by userid (rather than generic)
 
