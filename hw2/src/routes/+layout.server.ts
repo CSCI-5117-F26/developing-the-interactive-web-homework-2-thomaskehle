@@ -27,5 +27,5 @@ export const load: LayoutServerLoad = async ({ params }) => {
 	if(! the_board) {
 		the_board = {sounds:[]}
 	}
-	return EJSON.serialize(the_board)
+	return { board: EJSON.serialize(the_board) , user: user}
 };

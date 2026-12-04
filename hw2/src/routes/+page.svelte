@@ -15,16 +15,19 @@
 
 	const session = authClient.useSession();
 
-	if ($session.data) {
 
-		goto(resolve("/todos"));
-	}
+	$effect(() => {
+		if (!$session.isPending && $session.data) {
+			goto('/todos');
+		}
+	});
 
 
 	let username = $state("")
 	let email = $state("")
     let password1 = $state("")
     let password2 = $state("")
+
 
 	const handleSignIn = async () => {
 		await authClient.signIn.email(
@@ -51,7 +54,6 @@
 			callbackURL: "/",
 			fetchOptions: {
 				onSuccess() {
-					alert("Your account has been created.");
 					goto("/todos");
 				},
 				onError(context) {
@@ -141,13 +143,13 @@ Login
 				<FieldGroup>
 					<Field>
 						<FieldLabel for="email">Email</FieldLabel>
-						<Input id="email" type="email" placeholder="m@example.com" required />
+						<Input bind:value={email} type="email" placeholder="m@example.com" required />
 					</Field>
 					<Field>
 						<div class="flex items-center">
 							<FieldLabel for="password">Password</FieldLabel>
 						</div>
-						<Input id="password" type="password" required />
+						<Input bind:value={password1} type="password" required />
 					</Field>
 					<Field>
 						<Button type="submit" onclick={handleSignIn} class="w-full">Login</Button>
