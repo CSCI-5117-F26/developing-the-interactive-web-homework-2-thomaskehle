@@ -6,9 +6,7 @@
 	import { FieldGroup, FieldLabel, FieldDescription } from "#lib/components/ui/field/index.js";
 	import { Input } from "#lib/components/ui/input/index.js";
 	import type { ComponentProps } from "svelte";
-
 	import { authClient } from "#lib/auth.client.ts";
-
 	import { goto } from "$app/navigation";
 	import { resolve } from "$app/paths";
 	import { toast } from "svelte-sonner";
@@ -43,6 +41,15 @@
 			},
 		);
 	};
+
+	const handelLoginWithGoogle = async () => {
+		await authClient.signIn.social({
+			provider: "google",
+			callbackURL: "/todos",
+		})
+	}
+
+
 
 	const handleSignUp = async () => {
 
@@ -153,8 +160,9 @@ Login
 					</Field>
 					<Field>
 						<Button type="submit" onclick={handleSignIn} class="w-full">Login</Button>
+						<Button type="button" onclick={handelLoginWithGoogle} class="w-full">Login with Google</Button>
 						<Button onclick={change}> Don't have an account?</Button>
-					</Field>
+					</Field>					
 				</FieldGroup>
 			</form>
 		</Card.Content>
