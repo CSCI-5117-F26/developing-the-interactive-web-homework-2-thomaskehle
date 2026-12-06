@@ -9,6 +9,7 @@
   import { Input } from "#lib/components/ui/input/index.js";
   import { sessionMiddleware } from "better-auth/api";
 	import Field from "#lib/components/ui/field/field.svelte";
+  import { enhance } from "$app/forms"
 
 
 
@@ -32,19 +33,31 @@
 
 </script>
 
-<div>
-    <p>Current Todos</p>
+<div class="centered">
+    <h1>Current Todos</h1>
+
     <ul>
-      <li>Test</li>
     {#each data.todos as todo}
-      <li>{todo.item}</li>
+    {#if todo.item.length > 20}
+        <li>{todo.item.slice(0,20)}</li>
+    {:else}
+        <li>{todo.item}</li>
+    {/if}
+      <form method="POST" action="?/done" use:enhance>
+        <input type="hidden" name="id" value={todo._id}>
+        <input
+          type="checkbox"
+          name="done"
+          checked={todo.done}
+          onchange={async (e) => e.currentTarget.form?.requestSubmit()}/>
+      </form>
+    {:else}
+      <li>Nothing todo!</li>
     {/each}
     </ul>
 
-
-  
     <p>Add Todos</p>
-    <form method="POST">
+    <form method="POST" action="?/add" use:enhance>
       <Fields.Group>
         <Fields.Field>
           <Fields.Label for="item">Add Item</Fields.Label>
@@ -72,3 +85,13 @@
     </div>
 
 </div>
+
+
+
+<style>
+	.centered {
+		max-width: 20em;
+		margin: 0 auto;
+	}
+
+</style>
