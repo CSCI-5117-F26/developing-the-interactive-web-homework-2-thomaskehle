@@ -11,10 +11,6 @@
 
 	let { data, children }: LayoutProps = $props();
 
-	let board = $derived(data.board);
-
-	setContext('board', () => board);
-
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>

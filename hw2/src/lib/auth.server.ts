@@ -25,7 +25,7 @@ export const auth = betterAuth({
     },
   },
 
-  plugins: [sveltekitCookies(getRequestEvent), sso(), 
+  plugins: [sso(), sveltekitCookies(getRequestEvent),
 ],
 
   emailAndPassword: { 

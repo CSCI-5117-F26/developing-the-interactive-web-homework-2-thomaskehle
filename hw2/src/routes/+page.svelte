@@ -49,8 +49,6 @@
 		})
 	}
 
-
-
 	const handleSignUp = async () => {
 
 		await authClient.signUp.email({

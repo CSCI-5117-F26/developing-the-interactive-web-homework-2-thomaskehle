@@ -16,16 +16,14 @@ export const load: LayoutServerLoad = async ({ params }) => {
 	// each user has one board, so store id by userid (rather than generic)
 
 	const event = getRequestEvent()
-	const user = event.locals.user; // temp until we get auth...
-	console.log("user", user)
+	const user = event.locals.user;
 
-	const board = database.collection('boards');
-	let the_board = null;
-	if(user) {
-		the_board = await board.findOne({ user_id: user.id });
+	const todos = database.collection('todos');
+	
+	let to_dos = null
+
+	if(!to_dos) {
+		to_dos = []
 	}
-	if(! the_board) {
-		the_board = {sounds:[]}
-	}
-	return { board: EJSON.serialize(the_board) , user: user}
+	return {user: user}
 };
