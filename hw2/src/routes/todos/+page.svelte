@@ -42,7 +42,9 @@
         <li>{todo.item.slice(0,20)}</li>
     {:else}
         <li>{todo.item}</li>
+        
     {/if}
+      <Button href="/todo/{todo._id}">Go to Item</Button>
       <form method="POST" action="?/done" use:enhance>
         <input type="hidden" name="id" value={todo._id}>
         <input
@@ -84,6 +86,7 @@
         </Button>
     </div>
 
+    <Button href="/done">Go to Completed Items</Button>
 </div>
 
 

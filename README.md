@@ -11,7 +11,7 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Link to Site
 
-(https://homeworktwo-kappa.vercel.app/)
+https://homeworktwo-kappa.vercel.app/
 
 ## Challenge Task
 
