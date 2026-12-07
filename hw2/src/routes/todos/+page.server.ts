@@ -10,8 +10,8 @@ export const load: PageServerLoad = async function ( { locals } ) {
         redirect(303, "/");
     }
     
-    const data = await todos.find({ userId: locals.user.id, done: null}, { limit: 50, projection: { item: 1, done: 1 } }).toArray();  
-    
+    const data = await todos.find({ userId: locals.user.id, done: null}, { limit: 50, projection: { item: 1, done: 1, category: 1 } }).toArray();  
+
     return {
         todos: JSON.parse(JSON.stringify(data))
     } 
@@ -24,13 +24,12 @@ export const actions = {
     }
         const form = await request.formData();
         const item = String(form.get("item"));
+        const category = String(form.get("category"))
         const done = null;
         if (!item) {
-            return fail(400, { message: "Failed" } )
+            error(400, "Bad Request")
         }
-
-        await todos.insertOne({userId: locals.user.id, item, done})
-
+        await todos.insertOne({userId: locals.user.id, item, done, category})
     },
     
      done: async ({ request, locals }) => {
@@ -60,7 +59,51 @@ export const actions = {
                 }
             )
     
+     },
+
+     createCategory: async ({ request, locals }) => {
+            
+        if (!locals.user) {
+            redirect(303, "/");
         }
+     
+        const data = await request.formData();
+            const id = String(data.get('id'));
+            const category = data.get("category");
+    
+            if (!category || !id) {
+                error(400, "Bad Request")
+            }
+         
+           if (!ObjectId.isValid(id)) {
+                error(400, "Bad Request");
+            }
+            
+         await categories.insertOne({ category: category });
+    
+     },
+     
+    deleteCategory: async ({ request, locals }) => {
+            
+        if (!locals.user) {
+            redirect(303, "/");
+        }
+     
+        const data = await request.formData();
+            const id = String(data.get('id'));
+            const category = data.get("category");
+    
+            if (!category || !id) {
+                error(400, "Bad Request")
+            }
+         
+           if (!ObjectId.isValid(id)) {
+                error(400, "Bad Request");
+            }
+            
+         await categories.deleteOne({ category: category });
+    
+    }
 
 } satisfies Actions;
 

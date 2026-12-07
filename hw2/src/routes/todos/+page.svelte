@@ -30,7 +30,6 @@
 			goto('/');
 		}
 	});
-
 </script>
 
 <div class="centered">
@@ -38,16 +37,19 @@
 
     <ul>
     {#each data.todos as todo}
+    {todo.category}
     {#if todo.item.length > 20}
+        <li>Category: {todo.category}</li>
         <li>{todo.item.slice(0,20)}</li>
+        
     {:else}
+        <li>Category: {todo.category}</li>
         <li>{todo.item}</li>
         
     {/if}
       <Button href="/todo/{todo._id}">Go to Item</Button>
       <form method="POST" action="?/done" use:enhance>
-        <input type="hidden" name="id" value={todo._id}>
-        
+        <input type="hidden" name="id" value={todo._id}>        
         <input
           type="checkbox"
           name="done"
@@ -65,6 +67,12 @@
         <Fields.Field>
           <Fields.Label for="item">Add Item</Fields.Label>
           <Input name="item" bind:value={item} type="text" placeholder="Add Item Here" required />
+          <select name="category">
+            <option value="nocategory">No Category</option>
+            {#each data.categories as category}
+                <option value={category}>{category}</option>
+            {/each}
+          </select>
         </Fields.Field>
       </Fields.Group>
       <Button type="submit">
