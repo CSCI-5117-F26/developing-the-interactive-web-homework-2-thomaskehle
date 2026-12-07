@@ -1,6 +1,6 @@
 import { db } from "#lib/mongo.ts"
 import type { Actions, PageServerLoad } from './$types'
-import { fail, redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { ObjectId } from 'mongodb'
 
 const todos = db.collection("todos");

@@ -1,6 +1,7 @@
 import { db } from "#lib/mongo.ts"
 import type { Actions, PageServerLoad } from './$types'
-import { fail, redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
+import { ObjectId } from 'mongodb'
 
 const todos = db.collection("todos")
 
@@ -10,13 +11,48 @@ export const load: PageServerLoad = async function ( { params, request, locals }
         redirect(303, "/");
     }
 
-    if (params.id) {
-        fail(400, "Bad Request")
+    if (!ObjectId.isValid(params.id)) {
+        return error(404, "Bad Request");
     }
     
-    const data = await todos.find({ userId: locals.user.id}, { limit: 50, projection: { item: 1 } }).toArray();  
+    const data = await todos.findOne({ _id: new ObjectId(params.id), userId: locals.user.id}, { projection: { item: 1,  done: 1} });  
     
     return {
-        todos: JSON.parse(JSON.stringify(data))
+        todo: JSON.parse(JSON.stringify(data))
     } 
 }
+
+
+
+export const actions = {
+    update: async ({ request, locals }) => {
+            
+        if (!locals.user) {
+            redirect(303, "/");
+        }
+     
+        const data = await request.formData();
+        const item = String(data.get('item'))
+        const id = String(data.get('id'));
+        const done = data.get("done");
+    
+            if (!done || !id) {
+                error(400, "Bad Request")
+            }
+        
+          if (!ObjectId.isValid(id)) {
+                return error(404, "Bad Request");
+            }
+            
+            const res = await todos.updateOne({
+                userId: locals.user.id,
+                _id: new ObjectId(id),
+            },
+                {
+                    $set: { item: item, done: done }
+                }
+            )
+    
+        }
+
+} satisfies Actions;

@@ -47,6 +47,7 @@
       <Button href="/todo/{todo._id}">Go to Item</Button>
       <form method="POST" action="?/done" use:enhance>
         <input type="hidden" name="id" value={todo._id}>
+        
         <input
           type="checkbox"
           name="done"

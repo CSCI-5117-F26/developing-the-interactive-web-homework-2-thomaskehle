@@ -1,6 +1,6 @@
 import { db } from "#lib/mongo.ts"
 import type { Actions, PageServerLoad } from './$types'
-import { fail, redirect } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { ObjectId } from 'mongodb'
 
 const todos = db.collection("todos");
@@ -44,7 +44,11 @@ export const actions = {
             const done = data.get("done");
     
             if (!done || !id) {
-                fail(400, "Bad Request")
+                error(400, "Bad Request")
+            }
+         
+           if (!ObjectId.isValid(id)) {
+                error(400, "Bad Request");
             }
             
             await todos.updateOne({

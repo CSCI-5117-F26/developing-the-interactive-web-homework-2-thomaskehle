@@ -47,6 +47,4 @@
     </ul>
 
     <Button href="/todos">Go to ToDo Items</Button>
-
-
 </div>
