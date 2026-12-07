@@ -15,7 +15,7 @@ export const load: PageServerLoad = async function ( { params, request, locals }
         return error(404, "Bad Request");
     }
     
-    const data = await todos.findOne({ _id: new ObjectId(params.id), userId: locals.user.id}, { projection: { item: 1,  done: 1} });  
+    const data = await todos.findOne({ _id: new ObjectId(params.id), userId: locals.user.id}, { projection: { item: 1,  done: 1, category: 1} });  
     
     return {
         todo: JSON.parse(JSON.stringify(data))

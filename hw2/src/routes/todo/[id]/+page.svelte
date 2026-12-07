@@ -26,7 +26,6 @@
 				goto('/');
 			}
 		});
-
 </script>
 
 
@@ -38,6 +37,8 @@
 	{:else}
 	<p>Status: Todo</p>
 	{/if}
+
+	<p>Category: {data.todo.category}</p>
 
 
 	<div>

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import './layout.css';
-	import PopGoes from '../PopGoes.svelte';
 	import { Button } from "#lib/components/ui/button/index.js";
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';

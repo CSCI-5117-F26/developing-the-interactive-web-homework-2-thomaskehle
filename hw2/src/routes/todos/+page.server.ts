@@ -4,6 +4,8 @@ import { error, redirect } from '@sveltejs/kit';
 import { ObjectId } from 'mongodb'
 
 const todos = db.collection("todos");
+const categories = db.collection("categories");
+
 export const load: PageServerLoad = async function ( { locals } ) {
     
     if (!locals.user) {
@@ -11,9 +13,11 @@ export const load: PageServerLoad = async function ( { locals } ) {
     }
     
     const data = await todos.find({ userId: locals.user.id, done: null}, { limit: 50, projection: { item: 1, done: 1, category: 1 } }).toArray();  
+    const data2 = await categories.find({}, {}).toArray(); 
 
     return {
-        todos: JSON.parse(JSON.stringify(data))
+        todos: JSON.parse(JSON.stringify(data)),
+        categories: JSON.parse(JSON.stringify(data2))
     } 
 }
 
@@ -26,6 +30,7 @@ export const actions = {
         const item = String(form.get("item"));
         const category = String(form.get("category"))
         const done = null;
+
         if (!item) {
             error(400, "Bad Request")
         }
@@ -68,15 +73,10 @@ export const actions = {
         }
      
         const data = await request.formData();
-            const id = String(data.get('id'));
-            const category = data.get("category");
+        const category = String(data.get("category"));
     
-            if (!category || !id) {
+            if (!category) {
                 error(400, "Bad Request")
-            }
-         
-           if (!ObjectId.isValid(id)) {
-                error(400, "Bad Request");
             }
             
          await categories.insertOne({ category: category });
@@ -88,20 +88,22 @@ export const actions = {
         if (!locals.user) {
             redirect(303, "/");
         }
-     
+        
         const data = await request.formData();
-            const id = String(data.get('id'));
-            const category = data.get("category");
+        const category = String(data.get("category"));
     
-            if (!category || !id) {
+        if (!category) {
                 error(400, "Bad Request")
             }
-         
-           if (!ObjectId.isValid(id)) {
-                error(400, "Bad Request");
-            }
-            
-         await categories.deleteOne({ category: category });
+        
+        const res = await todos.updateMany({
+                userId: locals.user.id,
+            },
+                {
+                    $set: { category: "nocategory" }
+                }
+        )
+        const res2 = await categories.deleteOne({ category: category });
     
     }
 
