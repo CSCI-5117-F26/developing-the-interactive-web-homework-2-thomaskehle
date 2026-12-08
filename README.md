@@ -15,8 +15,8 @@ https://homeworktwo-kappa.vercel.app/
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: yes
+* I completed the challenge task: yes
 
 
 ## Any Extra Notes?

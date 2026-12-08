@@ -90,6 +90,15 @@
             <br>
           {/each}
         </ul>
+
+        <div>
+          <h2>Go To Categories</h2>
+          <ul>
+            {#each data.categories as category}
+                <Button href="/todos/{category.category}" value={category.category}>{category.category}</Button>
+            {/each}
+          </ul>
+        </div>
       
       </div>
       <div class="mx-auto h-24 w-full max-w-3xl rounded-xl bg-muted/50">
@@ -100,7 +109,7 @@
             <Fields.Label for="item">Add Item</Fields.Label>
             <Input name="item" bind:value={item} type="text" placeholder="Add Item Here" required />
             <select name="category">
-              <option value="nocategory">No Category</option>
+              <option value="None">No Category</option>
               {#each data.categories as category}
                   <option value={category.category}>{category.category}</option>
               {/each}

@@ -47,7 +47,7 @@ export const actions = {
             const id = String(data.get('id'));
             const done = data.get("done");
     
-            if (!done || !id) {
+            if (!id) {
                 error(400, "Bad Request")
             }
          
@@ -100,7 +100,7 @@ export const actions = {
                 userId: locals.user.id,
             },
                 {
-                    $set: { category: "nocategory" }
+                    $set: { category: "None" }
                 }
         )
         const res2 = await categories.deleteOne({ category: category });

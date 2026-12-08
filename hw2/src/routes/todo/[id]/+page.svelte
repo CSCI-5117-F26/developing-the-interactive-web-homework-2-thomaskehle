@@ -42,14 +42,21 @@
 
 
 	<div>
-		<h2>Update?</h2>
-		<form method="POST" action="?/update" use:enhance>
-			<textarea name="item" value={data.todo.item}></textarea>
+		<h2>Update this Item?</h2>
+		<form method="POST" action="?/update" use:enhance={() => {return async ({ update }) => {update({ reset: false });};}}>
+			<textarea name="item">{data.todo.item}</textarea>
 			<input type="hidden" name="id" value={data.todo._id}>
 			<input
 			type="checkbox"
 			name="done"
 			checked={data.todo.done}/>
+			
+			<select name="category">
+              <option value="None">No Category</option>
+              {#each data.categories as category}
+                  <option value={category.category}>{category.category}</option>
+              {/each}
+            </select>
 
 			<Button type="submit">Save Update</Button>
 		</form>
