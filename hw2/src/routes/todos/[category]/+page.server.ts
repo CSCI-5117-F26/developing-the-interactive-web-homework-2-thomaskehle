@@ -1,7 +1,7 @@
 import { db } from "#lib/mongo.ts"
 import type { Actions, PageServerLoad } from './$types'
 import { error, redirect } from '@sveltejs/kit';
-import { ObjectId } from 'mongodb'
+import { ObjectId, Timestamp } from 'mongodb'
 
 const todos = db.collection("todos");
 const categories = db.collection("categories");
@@ -30,7 +30,7 @@ export const load: PageServerLoad = async function ( { params, locals } ) {
             return error(404, "Bad Request: Not a Category");
         }
        
-        const data = await todos.find({ category: String(params.category), userId: locals.user.id, done: null}, { projection: { item: 1,  done: 1, category: 1}}).toArray();  
+    const data = await todos.find({ category: String(params.category), userId: locals.user.id, done: null }, { projection: { item: 1, done: 1, category: 1 } }).sort({ "dateField": -1 }).toArray();  
        
     
        return {
@@ -54,7 +54,7 @@ export const actions = {
         if (!item) {
             error(400, "Bad Request")
         }
-        await todos.insertOne({userId: locals.user.id, item, done, category})
+        await todos.insertOne({userId: locals.user.id, item, done, category, "dateField": new Date()})
     },
     
      done: async ({ request, locals }) => {

@@ -12,7 +12,7 @@ export const load: PageServerLoad = async function ( { locals } ) {
         redirect(303, "/");
     }
     
-    const data = await todos.find({ userId: locals.user.id, done: null}, { limit: 50, projection: { item: 1, done: 1, category: 1 } }).toArray();  
+    const data = await todos.find({ userId: locals.user.id, done: null}, { limit: 50, projection: { item: 1, done: 1, category: 1 } }).sort({ "dateField": -1 }).toArray();  
     const data2 = await categories.find({userId: locals.user.id}, {}).toArray(); 
 
     return {
@@ -34,7 +34,7 @@ export const actions = {
         if (!item) {
             error(400, "Bad Request")
         }
-        await todos.insertOne({userId: locals.user.id, item, done, category})
+        await todos.insertOne({userId: locals.user.id, item, done, category, "dateField": new Date()})
     },
     
      done: async ({ request, locals }) => {
