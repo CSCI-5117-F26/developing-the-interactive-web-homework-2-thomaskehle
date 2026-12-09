@@ -33,7 +33,7 @@ export const load: PageServerLoad = async function ( { params, locals } ) {
     }
     
            
-    const data = await todos.find({ category: String(params.category), userId: locals.user.id}, { projection: { item: 1,  done: 1, category: 1}}).toArray();  
+    const data = await todos.find({ category: String(params.category), userId: locals.user.id, done: "on"}, { projection: { item: 1,  done: 1, category: 1}}).toArray();  
     
     return {
         todos: JSON.parse(JSON.stringify(data)),
