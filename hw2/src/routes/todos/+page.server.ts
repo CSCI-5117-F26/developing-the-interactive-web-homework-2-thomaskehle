@@ -79,7 +79,7 @@ export const actions = {
                 error(400, "Bad Request")
             }
             
-         await categories.insertOne({ category: category });
+         await categories.insertOne({ userId: locals.user.id, category: category,  });
     
      },
      
@@ -103,7 +103,7 @@ export const actions = {
                     $set: { category: "None" }
                 }
         )
-        const res2 = await categories.deleteOne({ category: category });
+        const res2 = await categories.deleteOne({ userId: locals.user.id, category: category });
     
     }
 
