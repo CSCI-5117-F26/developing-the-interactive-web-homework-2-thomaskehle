@@ -24,3 +24,4 @@ https://homeworktwo-kappa.vercel.app/
 Fill in this with anything else you would like us to know about your submission.
 
 * Used shadcn for many of the styling and built in components
+* Login normally/SSO sometimes doesn't work. Sometimes it requires redeploy on vercel.
