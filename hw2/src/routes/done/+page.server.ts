@@ -4,6 +4,9 @@ import { error, redirect } from '@sveltejs/kit';
 import { ObjectId } from 'mongodb'
 
 const todos = db.collection("todos");
+const categories = db.collection("categories");
+
+
 export const load: PageServerLoad = async function ( { locals } ) {
     
     if (!locals.user) {
@@ -11,9 +14,11 @@ export const load: PageServerLoad = async function ( { locals } ) {
     }
     
     const data = await todos.find({ userId: locals.user.id, done: "on" }, { limit: 50, projection: { item: 1, done: 1 } }).toArray();  
-    
+    const data2 = await categories.find({}, {}).toArray(); 
+
     return {
-        todos: JSON.parse(JSON.stringify(data))
+        todos: JSON.parse(JSON.stringify(data)),
+        categories: JSON.parse(JSON.stringify(data2))
     } 
 }
 

@@ -7,11 +7,10 @@
   import { getContext } from 'svelte'
   import * as Fields from "#lib/components/ui/field/index.js";
   import { Input } from "#lib/components/ui/input/index.js";
-  import { sessionMiddleware } from "better-auth/api";
-	import Field from "#lib/components/ui/field/field.svelte";
   import { enhance } from "$app/forms"
   import * as Breadcrumb from "#lib/components/ui/breadcrumb/index.js";
   import * as Sidebar from "#lib/components/ui/sidebar/index.js";
+  import AppSidebar from "#lib/components/app-sidebar.svelte";
   import { Separator } from "#lib/components/ui/separator/index.js";
 
 
@@ -37,6 +36,7 @@
 
 
 <Sidebar.Provider>
+  <AppSidebar categories={data.categories}/>
   <Sidebar.Inset>
     <header class="flex h-14 shrink-0 items-center gap-2">
       <div class="flex flex-1 items-center gap-2 px-3">
@@ -55,6 +55,25 @@
       <div class="ms-auto px-3">
       </div>
     </header>
+
+    <div class="mx-auto flex w-full max-w-5xl flex-rowrounded-x1 bg-muted/50 p-6 items-center text-center">
+      <div class="flex-1">
+        <h2>Add Todos</h2>
+          <form method="POST" action="?/add" use:enhance>
+            <Fields.Group>
+              <Fields.Field>
+                <Fields.Label for="item">Add Item</Fields.Label>
+                <Input name="item" bind:value={item} type="text" placeholder="Add Item Here" required />
+              </Fields.Field>
+            </Fields.Group>
+            <Button type="submit">
+              Add Todo List Item
+            </Button>
+          </form>
+        </div>
+      
+      </div>
+
     <div class="flex flex-1 flex-col gap-4 px-4 py-10">
       <div class="mx-auto h-full w-full max-w-3xl rounded-xl bg-muted/50">
       <h2>Current Todos</h2>
@@ -90,54 +109,6 @@
 
       
       </div>
-      <div class="mx-auto h-24 w-full max-w-3xl rounded-xl bg-muted/50">
-      <h2>Add Todos</h2>
-      <form method="POST" action="?/add" use:enhance>
-        <Fields.Group>
-          <Fields.Field>
-            <Fields.Label for="item">Add Item</Fields.Label>
-            <Input name="item" bind:value={item} type="text" placeholder="Add Item Here" required />
-          </Fields.Field>
-        </Fields.Group>
-        <Button type="submit">
-          Add Todo List Item
-        </Button>
-      </form>
-      
-      </div>
     </div>
   </Sidebar.Inset>
 </Sidebar.Provider>
-
-
-
-
-
-
-<div class="centered">
-    <div>
-    <Button
-        variant="outline"
-        onclick={() => {
-          authClient.signOut({
-            fetchOptions: {
-              onSuccess: () => goto("/"),
-            },
-          });
-        }}>
-        Sign Out of {theuser?.name}'s Account'
-        </Button>
-    </div>
-
-    <Button href="/done">Go to Completed Items</Button>
-</div>
-
-
-
-<style>
-	.centered {
-		max-width: 20em;
-		margin: 0 auto;
-	}
-
-</style>

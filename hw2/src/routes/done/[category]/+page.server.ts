@@ -37,7 +37,8 @@ export const load: PageServerLoad = async function ( { params, locals } ) {
     
     return {
         todos: JSON.parse(JSON.stringify(data)),
-        category: JSON.parse(JSON.stringify(String(params.category)))
+        category: JSON.parse(JSON.stringify(String(params.category))),
+        categories: JSON.parse(JSON.stringify(data2))
 
     } 
 }
