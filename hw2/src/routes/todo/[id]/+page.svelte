@@ -62,7 +62,7 @@
 
     </header>
         <div class="flex flex-1 flex-col gap-4 px-4 py-10">
-      		<div class="mx-auto h-full w-full max-w-3xl rounded-xl bg-muted/50">
+      		<div class="mx-auto h-full w-full max-w-3xl rounded-xl bg-muted/50 text-center">
 						<p>Your TODO Item: {data.todo.item}</p>
 						{#if data.todo.done}
 						<p>Status: Completed</p>

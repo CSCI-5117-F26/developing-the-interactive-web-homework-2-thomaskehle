@@ -18,7 +18,7 @@ export const load: PageServerLoad = async function ( { params, request, locals }
     }
     
     const data = await todos.findOne({ _id: new ObjectId(params.id), userId: locals.user.id}, { projection: { item: 1,  done: 1, category: 1} });  
-    const data2 = await categories.find({}, {}).toArray(); 
+    const data2 = await categories.find({userId: locals.user.id}, {}).toArray(); 
 
 
     return {

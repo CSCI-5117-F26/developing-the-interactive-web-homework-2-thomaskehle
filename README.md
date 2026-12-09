@@ -22,3 +22,5 @@ https://homeworktwo-kappa.vercel.app/
 ## Any Extra Notes?
 
 Fill in this with anything else you would like us to know about your submission.
+
+* Used shadcn for many of the styling and built in components

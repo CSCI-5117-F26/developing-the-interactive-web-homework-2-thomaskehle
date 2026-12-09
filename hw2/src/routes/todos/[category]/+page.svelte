@@ -14,7 +14,6 @@
   import { Separator } from "#lib/components/ui/separator/index.js";
 
 
-
   const todos = getContext('todos');
 
   let { data }: PageProps = $props();
@@ -105,6 +104,10 @@
             <br>
             <br>
           {/each}
+
+            <Button href="/done/{data.category}">
+              Go to Completed Todos for {data.category}
+            </Button>
         </ul>
 
       

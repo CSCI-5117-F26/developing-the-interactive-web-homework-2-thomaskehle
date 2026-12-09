@@ -57,8 +57,8 @@
     </header>
         <div class="flex flex-1 flex-col gap-4 px-4 py-10">
       <div class="mx-auto h-full w-full max-w-3xl rounded-xl bg-muted/50">
-        <div>
-            <h1>Completed Todos</h1>
+        <div class="text-center">
+            <h1 class="font-bold">Completed Todos</h1>
 
             <ul>
             {#each data.todos as todo}

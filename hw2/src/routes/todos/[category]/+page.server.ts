@@ -17,7 +17,7 @@ export const load: PageServerLoad = async function ( { params, locals } ) {
         }
     
     
-       const data2 = await categories.find({}, {}).toArray(); 
+       const data2 = await categories.find({userId: locals.user.id}, {}).toArray(); 
     
           let isACategory = false;
                 for (let i = 0; i < data2.length; i++) {
@@ -35,7 +35,8 @@ export const load: PageServerLoad = async function ( { params, locals } ) {
     
        return {
             todos: JSON.parse(JSON.stringify(data)),
-            categories: JSON.parse(JSON.stringify(data2))
+            categories: JSON.parse(JSON.stringify(data2)),
+            category: JSON.parse(JSON.stringify(params.category))
 
        } 
 }
