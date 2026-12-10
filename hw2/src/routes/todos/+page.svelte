@@ -141,15 +141,17 @@
 
             <form method="POST" action="?/done" use:enhance>
               <input type="hidden" name="id" value={todo._id}>
-              <label>Completed?</label>        
+              <label for="done">Completed?</label>        
               <input
                 type="checkbox"
                 name="done"
                 checked={todo.done}
                 onchange={async (e) => e.currentTarget.form?.requestSubmit()}/>
             </form>
+            <br>
           {:else}
             <li>Nothing todo!</li>
+            <br>
           {/each}
         </ul>
       

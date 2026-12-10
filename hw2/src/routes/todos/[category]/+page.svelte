@@ -74,23 +74,26 @@
       </div>
 
     <div class="flex flex-1 flex-col gap-4 px-4 py-10">
-      <div class="mx-auto h-full w-full max-w-3xl rounded-xl bg-muted/50">
+      <div class="mx-auto h-full w-full max-w-3xl rounded-xl bg-muted/50 text-center">
       <h2>Current Todos</h2>
 
         <ul>
           {#each data.todos as todo}
           {#if todo.item.length > 20}
-              <li>Category: {todo.category}</li>
-              <li>Todo: {todo.item.slice(0,20)}</li>
-              
+              <Button href="/todo/{todo._id}">
+                <li>Category: {todo.category}</li>
+                <li>Todo: {todo.item.slice(0,20)}</li>
+              </Button>
           {:else}
-              <li>Category: {todo.category}</li>
-              <li>Todo: {todo.item}</li>
+              <Button href="/todo/{todo._id}">
+                <li>Category: {todo.category}</li>
+                <li>Todo: {todo.item}</li>
+              </Button>
               
           {/if}
-            <Button href="/todo/{todo._id}">Go to Item</Button>
             <form method="POST" action="?/done" use:enhance>
-              <input type="hidden" name="id" value={todo._id}>        
+              <input type="hidden" name="id" value={todo._id}>
+              <label for="done">Completed?</label>        
               <input
                 type="checkbox"
                 name="done"
@@ -98,10 +101,8 @@
                 onchange={async (e) => e.currentTarget.form?.requestSubmit()}/>
             </form>
             <br>
-            <br>
           {:else}
             <li>Nothing todo!</li>
-            <br>
             <br>
           {/each}
 
